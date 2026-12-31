@@ -1,14 +1,24 @@
-Link to the data and APIS
 
-https://data.stadt-zuerich.ch/dataset/geo_standorte_der_automatischen_fuss__und_velozaehlungen
-https://opendatadocs.meteoswiss.ch/de/a-data-groundbased/a1-automatic-weather-stations
-https://data.stadt-zuerich.ch/dataset/ted_taz_verkehrszaehlungen_werte_fussgaenger_velo
-https://opendatadocs.meteoswiss.ch/de/a-data-groundbased/a1-automatic-weather-stations
-https://opendatadocs.meteoswiss.ch/de/a-data-groundbased/a1-automatic-weather-stations
+# Data Analytics Project
+# Bicycle Traffic and Weather in Zurich (2023-2025)
 
+# Data processing
+numpy==2.5.5
+pandas==3.1.1
 
-Abgabe:
+# Data collection
+requests==2.34.2
 
-Präsentation PDF	Forschungsfrage, Methoden, Resultate, Fazit, AI-Reflexion und Bewertungsnachweise
-ZIP-Datei	Projektdaten, Jupyter Notebooks und benötigter Code
-MP4-Video	Aufzeichnung der Abschlusspräsentation
+# Statistical analysis
+scipy==1.18.1
+statsmodels==0.15.0
+
+# Machine learning
+scikit-learn==1.9.1
+
+# Data visualization
+matplotlib==3.11.2
+
+# Jupyter environment
+ipykernel==7.4.0
+ipython==9.18.1
