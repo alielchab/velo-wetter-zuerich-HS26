@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_69492ffd7f00dcd0fc571c30fba66787 {
+                    position: relative;
+                    width: 100.0vw;
+                    height: 100.0vh;
+
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>/*
+ * Glyphicons Halflings -- the icon font used by folium's default Awesome Markers
+ * (Icon(prefix="glyphicon")). Extracted from Bootstrap 3's glyphicon rules only.
+ *
+ * folium previously loaded netdna's bootstrap-glyphicons.css, which despite its
+ * name ships a full Bootstrap-3 base stylesheet (normalize reset + global `body`
+ * rules) that leaked onto the host page (GH-1820). This file provides just the
+ * @font-face and .glyphicon/.glyphicon-* rules needed for the markers, with no
+ * page-wide side effects. Font files are served from jsDelivr.
+ */
+@font-face{font-family:'Glyphicons Halflings';src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot');src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot?#iefix') format('embedded-opentype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.woff') format('woff'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.ttf') format('truetype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.svg#glyphicons-halflingsregular') format('svg');}.glyphicon{position:relative;top:1px;display:inline-block;font-family:'Glyphicons Halflings';font-style:normal;font-weight:normal;line-height:1;-webkit-font-smoothing:antialiased;}
+.glyphicon-asterisk:before{content:"\2a";}
+.glyphicon-plus:before{content:"\2b";}
+.glyphicon-euro:before{content:"\20ac";}
+.glyphicon-minus:before{content:"\2212";}
+.glyphicon-cloud:before{content:"\2601";}
+.glyphicon-envelope:before{content:"\2709";}
+.glyphicon-pencil:before{content:"\270f";}
+.glyphicon-glass:before{content:"\e001";}
+.glyphicon-music:before{content:"\e002";}
+.glyphicon-search:before{content:"\e003";}
+.glyphicon-heart:before{content:"\e005";}
+.glyphicon-star:before{content:"\e006";}
+.glyphicon-star-empty:before{content:"\e007";}
+.glyphicon-user:before{content:"\e008";}
+.glyphicon-film:before{content:"\e009";}
+.glyphicon-th-large:before{content:"\e010";}
+.glyphicon-th:before{content:"\e011";}
+.glyphicon-th-list:before{content:"\e012";}
+.glyphicon-ok:before{content:"\e013";}
+.glyphicon-remove:before{content:"\e014";}
+.glyphicon-zoom-in:before{content:"\e015";}
+.glyphicon-zoom-out:before{content:"\e016";}
+.glyphicon-off:before{content:"\e017";}
+.glyphicon-signal:before{content:"\e018";}
+.glyphicon-cog:before{content:"\e019";}
+.glyphicon-trash:before{content:"\e020";}
+.glyphicon-home:before{content:"\e021";}
+.glyphicon-file:before{content:"\e022";}
+.glyphicon-time:before{content:"\e023";}
+.glyphicon-road:before{content:"\e024";}
+.glyphicon-download-alt:before{content:"\e025";}
+.glyphicon-download:before{content:"\e026";}
+.glyphicon-upload:before{content:"\e027";}
+.glyphicon-inbox:before{content:"\e028";}
+.glyphicon-play-circle:before{content:"\e029";}
+.glyphicon-repeat:before{content:"\e030";}
+.glyphicon-refresh:before{content:"\e031";}
+.glyphicon-list-alt:before{content:"\e032";}
+.glyphicon-flag:before{content:"\e034";}
+.glyphicon-headphones:before{content:"\e035";}
+.glyphicon-volume-off:before{content:"\e036";}
+.glyphicon-volume-down:before{content:"\e037";}
+.glyphicon-volume-up:before{content:"\e038";}
+.glyphicon-qrcode:before{content:"\e039";}
+.glyphicon-barcode:before{content:"\e040";}
+.glyphicon-tag:before{content:"\e041";}
+.glyphicon-tags:before{content:"\e042";}
+.glyphicon-book:before{content:"\e043";}
+.glyphicon-print:before{content:"\e045";}
+.glyphicon-font:before{content:"\e047";}
+.glyphicon-bold:before{content:"\e048";}
+.glyphicon-italic:before{content:"\e049";}
+.glyphicon-text-height:before{content:"\e050";}
+.glyphicon-text-width:before{content:"\e051";}
+.glyphicon-align-left:before{content:"\e052";}
+.glyphicon-align-center:before{content:"\e053";}
+.glyphicon-align-right:before{content:"\e054";}
+.glyphicon-align-justify:before{content:"\e055";}
+.glyphicon-list:before{content:"\e056";}
+.glyphicon-indent-left:before{content:"\e057";}
+.glyphicon-indent-right:before{content:"\e058";}
+.glyphicon-facetime-video:before{content:"\e059";}
+.glyphicon-picture:before{content:"\e060";}
+.glyphicon-map-marker:before{content:"\e062";}
+.glyphicon-adjust:before{content:"\e063";}
+.glyphicon-tint:before{content:"\e064";}
+.glyphicon-edit:before{content:"\e065";}
+.glyphicon-share:before{content:"\e066";}
+.glyphicon-check:before{content:"\e067";}
+.glyphicon-move:before{content:"\e068";}
+.glyphicon-step-backward:before{content:"\e069";}
+.glyphicon-fast-backward:before{content:"\e070";}
+.glyphicon-backward:before{content:"\e071";}
+.glyphicon-play:before{content:"\e072";}
+.glyphicon-pause:before{content:"\e073";}
+.glyphicon-stop:before{content:"\e074";}
+.glyphicon-forward:before{content:"\e075";}
+.glyphicon-fast-forward:before{content:"\e076";}
+.glyphicon-step-forward:before{content:"\e077";}
+.glyphicon-eject:before{content:"\e078";}
+.glyphicon-chevron-left:before{content:"\e079";}
+.glyphicon-chevron-right:before{content:"\e080";}
+.glyphicon-plus-sign:before{content:"\e081";}
+.glyphicon-minus-sign:before{content:"\e082";}
+.glyphicon-remove-sign:before{content:"\e083";}
+.glyphicon-ok-sign:before{content:"\e084";}
+.glyphicon-question-sign:before{content:"\e085";}
+.glyphicon-info-sign:before{content:"\e086";}
+.glyphicon-screenshot:before{content:"\e087";}
+.glyphicon-remove-circle:before{content:"\e088";}
+.glyphicon-ok-circle:before{content:"\e089";}
+.glyphicon-ban-circle:before{content:"\e090";}
+.glyphicon-arrow-left:before{content:"\e091";}
+.glyphicon-arrow-right:before{content:"\e092";}
+.glyphicon-arrow-up:before{content:"\e093";}
+.glyphicon-arrow-down:before{content:"\e094";}
+.glyphicon-share-alt:before{content:"\e095";}
+.glyphicon-resize-full:before{content:"\e096";}
+.glyphicon-resize-small:before{content:"\e097";}
+.glyphicon-exclamation-sign:before{content:"\e101";}
+.glyphicon-gift:before{content:"\e102";}
+.glyphicon-leaf:before{content:"\e103";}
+.glyphicon-eye-open:before{content:"\e105";}
+.glyphicon-eye-close:before{content:"\e106";}
+.glyphicon-warning-sign:before{content:"\e107";}
+.glyphicon-plane:before{content:"\e108";}
+.glyphicon-random:before{content:"\e110";}
+.glyphicon-comment:before{content:"\e111";}
+.glyphicon-magnet:before{content:"\e112";}
+.glyphicon-chevron-up:before{content:"\e113";}
+.glyphicon-chevron-down:before{content:"\e114";}
+.glyphicon-retweet:before{content:"\e115";}
+.glyphicon-shopping-cart:before{content:"\e116";}
+.glyphicon-folder-close:before{content:"\e117";}
+.glyphicon-folder-open:before{content:"\e118";}
+.glyphicon-resize-vertical:before{content:"\e119";}
+.glyphicon-resize-horizontal:before{content:"\e120";}
+.glyphicon-hdd:before{content:"\e121";}
+.glyphicon-bullhorn:before{content:"\e122";}
+.glyphicon-certificate:before{content:"\e124";}
+.glyphicon-thumbs-up:before{content:"\e125";}
+.glyphicon-thumbs-down:before{content:"\e126";}
+.glyphicon-hand-right:before{content:"\e127";}
+.glyphicon-hand-left:before{content:"\e128";}
+.glyphicon-hand-up:before{content:"\e129";}
+.glyphicon-hand-down:before{content:"\e130";}
+.glyphicon-circle-arrow-right:before{content:"\e131";}
+.glyphicon-circle-arrow-left:before{content:"\e132";}
+.glyphicon-circle-arrow-up:before{content:"\e133";}
+.glyphicon-circle-arrow-down:before{content:"\e134";}
+.glyphicon-globe:before{content:"\e135";}
+.glyphicon-tasks:before{content:"\e137";}
+.glyphicon-filter:before{content:"\e138";}
+.glyphicon-fullscreen:before{content:"\e140";}
+.glyphicon-dashboard:before{content:"\e141";}
+.glyphicon-heart-empty:before{content:"\e143";}
+.glyphicon-link:before{content:"\e144";}
+.glyphicon-phone:before{content:"\e145";}
+.glyphicon-usd:before{content:"\e148";}
+.glyphicon-gbp:before{content:"\e149";}
+.glyphicon-sort:before{content:"\e150";}
+.glyphicon-sort-by-alphabet:before{content:"\e151";}
+.glyphicon-sort-by-alphabet-alt:before{content:"\e152";}
+.glyphicon-sort-by-order:before{content:"\e153";}
+.glyphicon-sort-by-order-alt:before{content:"\e154";}
+.glyphicon-sort-by-attributes:before{content:"\e155";}
+.glyphicon-sort-by-attributes-alt:before{content:"\e156";}
+.glyphicon-unchecked:before{content:"\e157";}
+.glyphicon-expand:before{content:"\e158";}
+.glyphicon-collapse-down:before{content:"\e159";}
+.glyphicon-collapse-up:before{content:"\e160";}
+.glyphicon-log-in:before{content:"\e161";}
+.glyphicon-flash:before{content:"\e162";}
+.glyphicon-log-out:before{content:"\e163";}
+.glyphicon-new-window:before{content:"\e164";}
+.glyphicon-record:before{content:"\e165";}
+.glyphicon-save:before{content:"\e166";}
+.glyphicon-open:before{content:"\e167";}
+.glyphicon-saved:before{content:"\e168";}
+.glyphicon-import:before{content:"\e169";}
+.glyphicon-export:before{content:"\e170";}
+.glyphicon-send:before{content:"\e171";}
+.glyphicon-floppy-disk:before{content:"\e172";}
+.glyphicon-floppy-saved:before{content:"\e173";}
+.glyphicon-floppy-remove:before{content:"\e174";}
+.glyphicon-floppy-save:before{content:"\e175";}
+.glyphicon-floppy-open:before{content:"\e176";}
+.glyphicon-credit-card:before{content:"\e177";}
+.glyphicon-transfer:before{content:"\e178";}
+.glyphicon-cutlery:before{content:"\e179";}
+.glyphicon-header:before{content:"\e180";}
+.glyphicon-compressed:before{content:"\e181";}
+.glyphicon-earphone:before{content:"\e182";}
+.glyphicon-phone-alt:before{content:"\e183";}
+.glyphicon-tower:before{content:"\e184";}
+.glyphicon-stats:before{content:"\e185";}
+.glyphicon-sd-video:before{content:"\e186";}
+.glyphicon-hd-video:before{content:"\e187";}
+.glyphicon-subtitles:before{content:"\e188";}
+.glyphicon-sound-stereo:before{content:"\e189";}
+.glyphicon-sound-dolby:before{content:"\e190";}
+.glyphicon-sound-5-1:before{content:"\e191";}
+.glyphicon-sound-6-1:before{content:"\e192";}
+.glyphicon-sound-7-1:before{content:"\e193";}
+.glyphicon-copyright-mark:before{content:"\e194";}
+.glyphicon-registration-mark:before{content:"\e195";}
+.glyphicon-cloud-download:before{content:"\e197";}
+.glyphicon-cloud-upload:before{content:"\e198";}
+.glyphicon-tree-conifer:before{content:"\e199";}
+.glyphicon-tree-deciduous:before{content:"\e200";}
+.glyphicon-briefcase:before{content:"\1f4bc";}
+.glyphicon-calendar:before{content:"\1f4c5";}
+.glyphicon-pushpin:before{content:"\1f4cc";}
+.glyphicon-paperclip:before{content:"\1f4ce";}
+.glyphicon-camera:before{content:"\1f4f7";}
+.glyphicon-lock:before{content:"\1f512";}
+.glyphicon-bell:before{content:"\1f514";}
+.glyphicon-bookmark:before{content:"\1f516";}
+.glyphicon-fire:before{content:"\1f525";}
+.glyphicon-wrench:before{content:"\1f527";}
+</style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    
+            <div class="folium-map" id="map_69492ffd7f00dcd0fc571c30fba66787" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_69492ffd7f00dcd0fc571c30fba66787 = L.map(
+                "map_69492ffd7f00dcd0fc571c30fba66787",
+                {
+                    center: [47.38214093382234, 8.526360642009072],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 12,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+            L.control.scale().addTo(map_69492ffd7f00dcd0fc571c30fba66787);
+
+            
+
+        
+    
+            var tile_layer_29fa583f8e0ec53e14662f344635c181 = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_29fa583f8e0ec53e14662f344635c181.addTo(map_69492ffd7f00dcd0fc571c30fba66787);
+        
+    
+            var circle_marker_45f4e2b98ad9f70de1849f0ee84e3b6a = L.circleMarker(
+                [47.36457279326245, 8.535846097448829],
+                {
+  "stroke": true,
+  "color": "darkblue",
+  "weight": 2,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "blue",
+  "fillOpacity": 0.55,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 6.595788583732973,
+}
+            ).addTo(map_69492ffd7f00dcd0fc571c30fba66787);
+        
+    
+        var popup_7a320b9b56e97f6bc51885b18358536a = L.popup({
+  "maxWidth": 300,
+});
+
+        
+        
+        
+        
+        
+            var html_30e8ca2dd510984f3fad022e83520fd7 = $(`<div id="html_30e8ca2dd510984f3fad022e83520fd7" style="width: 100.0%; height: 100.0%;">Station ID: 4255<hr>Mean hourly passages: 13.28<hr>Valid hours: 26154<hr>Temporal coverage: 99.45%</div>`)[0];
+            
+                popup_7a320b9b56e97f6bc51885b18358536a.setContent(html_30e8ca2dd510984f3fad022e83520fd7);
+            
+        
+        
+        
+
+        circle_marker_45f4e2b98ad9f70de1849f0ee84e3b6a.bindPopup(popup_7a320b9b56e97f6bc51885b18358536a)
+        ;
+
+        
+        
+        
+    
+    
+            circle_marker_45f4e2b98ad9f70de1849f0ee84e3b6a.bindTooltip(
+                `<div>
+                     Station 4255: 13.3 passages/hour
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3a4993b52edea53523a7a6dacfce9795 = L.circleMarker(
+                [47.38064522361518, 8.528442863690023],
+                {
+  "stroke": true,
+  "color": "darkblue",
+  "weight": 2,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "blue",
+  "fillOpacity": 0.55,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 9.455923153810554,
+}
+            ).addTo(map_69492ffd7f00dcd0fc571c30fba66787);
+        
+    
+        var popup_163a2082d5441c40dbf706b6d9e16f6e = L.popup({
+  "maxWidth": 300,
+});
+
+        
+        
+        
+        
+        
+            var html_e062ee32c6e983fe2bcc692ea40b1c5a = $(`<div id="html_e062ee32c6e983fe2bcc692ea40b1c5a" style="width: 100.0%; height: 100.0%;">Station ID: 4241<hr>Mean hourly passages: 37.07<hr>Valid hours: 26274<hr>Temporal coverage: 99.91%</div>`)[0];
+            
+                popup_163a2082d5441c40dbf706b6d9e16f6e.setContent(html_e062ee32c6e983fe2bcc692ea40b1c5a);
+            
+        
+        
+        
+
+        circle_marker_3a4993b52edea53523a7a6dacfce9795.bindPopup(popup_163a2082d5441c40dbf706b6d9e16f6e)
+        ;
+
+        
+        
+        
+    
+    
+            circle_marker_3a4993b52edea53523a7a6dacfce9795.bindTooltip(
+                `<div>
+                     Station 4241: 37.1 passages/hour
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_af166710c71f420ffa139694d07ab771 = L.circleMarker(
+                [47.38687404539732, 8.495060753778457],
+                {
+  "stroke": true,
+  "color": "darkblue",
+  "weight": 2,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "blue",
+  "fillOpacity": 0.55,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 9.964475573884538,
+}
+            ).addTo(map_69492ffd7f00dcd0fc571c30fba66787);
+        
+    
+        var popup_0ea739bda67533caa6d50eb95f08fef3 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+        
+        
+        
+        
+            var html_fe0040709087eae3ab769e52afc410da = $(`<div id="html_fe0040709087eae3ab769e52afc410da" style="width: 100.0%; height: 100.0%;">Station ID: 3003<hr>Mean hourly passages: 41.30<hr>Valid hours: 25627<hr>Temporal coverage: 97.44%</div>`)[0];
+            
+                popup_0ea739bda67533caa6d50eb95f08fef3.setContent(html_fe0040709087eae3ab769e52afc410da);
+            
+        
+        
+        
+
+        circle_marker_af166710c71f420ffa139694d07ab771.bindPopup(popup_0ea739bda67533caa6d50eb95f08fef3)
+        ;
+
+        
+        
+        
+    
+    
+            circle_marker_af166710c71f420ffa139694d07ab771.bindTooltip(
+                `<div>
+                     Station 3003: 41.3 passages/hour
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_338fa5704a4f74a6c2916c13891be6f5 = L.circleMarker(
+                [47.400750960057216, 8.53396801401417],
+                {
+  "stroke": true,
+  "color": "darkblue",
+  "weight": 2,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "blue",
+  "fillOpacity": 0.55,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 10.07887035437189,
+}
+            ).addTo(map_69492ffd7f00dcd0fc571c30fba66787);
+        
+    
+        var popup_21e8bf87387b0c0e993c6d862cfea0a8 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+        
+        
+        
+        
+            var html_3f855a95cad1c7e6ba039d0934b85173 = $(`<div id="html_3f855a95cad1c7e6ba039d0934b85173" style="width: 100.0%; height: 100.0%;">Station ID: 4258<hr>Mean hourly passages: 42.26<hr>Valid hours: 25814<hr>Temporal coverage: 98.17%</div>`)[0];
+            
+                popup_21e8bf87387b0c0e993c6d862cfea0a8.setContent(html_3f855a95cad1c7e6ba039d0934b85173);
+            
+        
+        
+        
+
+        circle_marker_338fa5704a4f74a6c2916c13891be6f5.bindPopup(popup_21e8bf87387b0c0e993c6d862cfea0a8)
+        ;
+
+        
+        
+        
+    
+    
+            circle_marker_338fa5704a4f74a6c2916c13891be6f5.bindTooltip(
+                `<div>
+                     Station 4258: 42.3 passages/hour
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6b5637b4efe30cb8229a0df809ba5ed7 = L.circleMarker(
+                [47.381746410504206, 8.528995126439215],
+                {
+  "stroke": true,
+  "color": "darkblue",
+  "weight": 2,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "blue",
+  "fillOpacity": 0.55,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 10.305680242046531,
+}
+            ).addTo(map_69492ffd7f00dcd0fc571c30fba66787);
+        
+    
+        var popup_db56e386514fb90614f21ed9a8521cdc = L.popup({
+  "maxWidth": 300,
+});
+
+        
+        
+        
+        
+        
+            var html_7db0ed6b2fb1b08d82b46e6747d59084 = $(`<div id="html_7db0ed6b2fb1b08d82b46e6747d59084" style="width: 100.0%; height: 100.0%;">Station ID: 4242<hr>Mean hourly passages: 44.14<hr>Valid hours: 26226<hr>Temporal coverage: 99.73%</div>`)[0];
+            
+                popup_db56e386514fb90614f21ed9a8521cdc.setContent(html_7db0ed6b2fb1b08d82b46e6747d59084);
+            
+        
+        
+        
+
+        circle_marker_6b5637b4efe30cb8229a0df809ba5ed7.bindPopup(popup_db56e386514fb90614f21ed9a8521cdc)
+        ;
+
+        
+        
+        
+    
+    
+            circle_marker_6b5637b4efe30cb8229a0df809ba5ed7.bindTooltip(
+                `<div>
+                     Station 4242: 44.1 passages/hour
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_390c1aeabf227740be756e26223b1218 = L.circleMarker(
+                [47.38499919794867, 8.536955366902642],
+                {
+  "stroke": true,
+  "color": "darkblue",
+  "weight": 2,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "blue",
+  "fillOpacity": 0.55,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 10.4248017889505,
+}
+            ).addTo(map_69492ffd7f00dcd0fc571c30fba66787);
+        
+    
+        var popup_8f535341974959a169894537b9a4bd2e = L.popup({
+  "maxWidth": 300,
+});
+
+        
+        
+        
+        
+        
+            var html_9b001df8babe16f92b430936cee14d4f = $(`<div id="html_9b001df8babe16f92b430936cee14d4f" style="width: 100.0%; height: 100.0%;">Station ID: 2997<hr>Mean hourly passages: 45.13<hr>Valid hours: 26274<hr>Temporal coverage: 99.91%</div>`)[0];
+            
+                popup_8f535341974959a169894537b9a4bd2e.setContent(html_9b001df8babe16f92b430936cee14d4f);
+            
+        
+        
+        
+
+        circle_marker_390c1aeabf227740be756e26223b1218.bindPopup(popup_8f535341974959a169894537b9a4bd2e)
+        ;
+
+        
+        
+        
+    
+    
+            circle_marker_390c1aeabf227740be756e26223b1218.bindTooltip(
+                `<div>
+                     Station 2997: 45.1 passages/hour
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_656b6e22e9635139eec2c6e0c783491f = L.circleMarker(
+                [47.383797428136575, 8.515554577860643],
+                {
+  "stroke": true,
+  "color": "darkblue",
+  "weight": 2,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "blue",
+  "fillOpacity": 0.55,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 11.037868050414492,
+}
+            ).addTo(map_69492ffd7f00dcd0fc571c30fba66787);
+        
+    
+        var popup_79b85771255962f8af7d26527a9f1116 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+        
+        
+        
+        
+            var html_82e783b6d99f336b56c4ec196bb9a437 = $(`<div id="html_82e783b6d99f336b56c4ec196bb9a437" style="width: 100.0%; height: 100.0%;">Station ID: 732<hr>Mean hourly passages: 50.24<hr>Valid hours: 26274<hr>Temporal coverage: 99.91%</div>`)[0];
+            
+                popup_79b85771255962f8af7d26527a9f1116.setContent(html_82e783b6d99f336b56c4ec196bb9a437);
+            
+        
+        
+        
+
+        circle_marker_656b6e22e9635139eec2c6e0c783491f.bindPopup(popup_79b85771255962f8af7d26527a9f1116)
+        ;
+
+        
+        
+        
+    
+    
+            circle_marker_656b6e22e9635139eec2c6e0c783491f.bindTooltip(
+                `<div>
+                     Station 732: 50.2 passages/hour
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0b313877c69be53f3d678bed70a64349 = L.circleMarker(
+                [47.39891185000497, 8.53345327871236],
+                {
+  "stroke": true,
+  "color": "darkblue",
+  "weight": 2,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "blue",
+  "fillOpacity": 0.55,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 12.196080017131711,
+}
+            ).addTo(map_69492ffd7f00dcd0fc571c30fba66787);
+        
+    
+        var popup_b7f4d7a10dfcd57220349c8dfe3f62be = L.popup({
+  "maxWidth": 300,
+});
+
+        
+        
+        
+        
+        
+            var html_018b1c7871c594288c2a8103919474ed = $(`<div id="html_018b1c7871c594288c2a8103919474ed" style="width: 100.0%; height: 100.0%;">Station ID: 3012<hr>Mean hourly passages: 59.87<hr>Valid hours: 26270<hr>Temporal coverage: 99.90%</div>`)[0];
+            
+                popup_b7f4d7a10dfcd57220349c8dfe3f62be.setContent(html_018b1c7871c594288c2a8103919474ed);
+            
+        
+        
+        
+
+        circle_marker_0b313877c69be53f3d678bed70a64349.bindPopup(popup_b7f4d7a10dfcd57220349c8dfe3f62be)
+        ;
+
+        
+        
+        
+    
+    
+            circle_marker_0b313877c69be53f3d678bed70a64349.bindTooltip(
+                `<div>
+                     Station 3012: 59.9 passages/hour
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1a967e45dfc7bd0cd47dabc9c57a28d5 = L.circleMarker(
+                [47.358656134286626, 8.535618437416582],
+                {
+  "stroke": true,
+  "color": "darkblue",
+  "weight": 2,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "blue",
+  "fillOpacity": 0.55,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 13.769678722361194,
+}
+            ).addTo(map_69492ffd7f00dcd0fc571c30fba66787);
+        
+    
+        var popup_922d5b0a7700248763125e075a053f67 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+        
+        
+        
+        
+            var html_adb5079bd4243637fcaf85a5582c643a = $(`<div id="html_adb5079bd4243637fcaf85a5582c643a" style="width: 100.0%; height: 100.0%;">Station ID: 5002<hr>Mean hourly passages: 72.96<hr>Valid hours: 26274<hr>Temporal coverage: 99.91%</div>`)[0];
+            
+                popup_922d5b0a7700248763125e075a053f67.setContent(html_adb5079bd4243637fcaf85a5582c643a);
+            
+        
+        
+        
+
+        circle_marker_1a967e45dfc7bd0cd47dabc9c57a28d5.bindPopup(popup_922d5b0a7700248763125e075a053f67)
+        ;
+
+        
+        
+        
+    
+    
+            circle_marker_1a967e45dfc7bd0cd47dabc9c57a28d5.bindTooltip(
+                `<div>
+                     Station 5002: 73.0 passages/hour
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_64035d9c40451dcf82b7605bcf018543 = L.circleMarker(
+                [47.383633078360745, 8.51581613802023],
+                {
+  "stroke": true,
+  "color": "darkblue",
+  "weight": 2,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "blue",
+  "fillOpacity": 0.55,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 18.18689668475389,
+}
+            ).addTo(map_69492ffd7f00dcd0fc571c30fba66787);
+        
+    
+        var popup_a42c1fd1196156ba5aa76d664fff183c = L.popup({
+  "maxWidth": 300,
+});
+
+        
+        
+        
+        
+        
+            var html_85a85e8ca02488fd36ae91e64d0580d7 = $(`<div id="html_85a85e8ca02488fd36ae91e64d0580d7" style="width: 100.0%; height: 100.0%;">Station ID: 1037<hr>Mean hourly passages: 109.72<hr>Valid hours: 26274<hr>Temporal coverage: 99.91%</div>`)[0];
+            
+                popup_a42c1fd1196156ba5aa76d664fff183c.setContent(html_85a85e8ca02488fd36ae91e64d0580d7);
+            
+        
+        
+        
+
+        circle_marker_64035d9c40451dcf82b7605bcf018543.bindPopup(popup_a42c1fd1196156ba5aa76d664fff183c)
+        ;
+
+        
+        
+        
+    
+    
+            circle_marker_64035d9c40451dcf82b7605bcf018543.bindTooltip(
+                `<div>
+                     Station 1037: 109.7 passages/hour
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8765505b947f1f0b5259485131c07b54 = L.circleMarker(
+                [47.38049246120339, 8.52842649666216],
+                {
+  "stroke": true,
+  "color": "darkblue",
+  "weight": 2,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "blue",
+  "fillOpacity": 0.55,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 20.56310528306023,
+}
+            ).addTo(map_69492ffd7f00dcd0fc571c30fba66787);
+        
+    
+        var popup_08259128a918a6ea4467cc3f6964f8e1 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+        
+        
+        
+        
+            var html_8ad248f6f131bef00dd7d4d37c351755 = $(`<div id="html_8ad248f6f131bef00dd7d4d37c351755" style="width: 100.0%; height: 100.0%;">Station ID: 4249<hr>Mean hourly passages: 129.49<hr>Valid hours: 26272<hr>Temporal coverage: 99.90%</div>`)[0];
+            
+                popup_08259128a918a6ea4467cc3f6964f8e1.setContent(html_8ad248f6f131bef00dd7d4d37c351755);
+            
+        
+        
+        
+
+        circle_marker_8765505b947f1f0b5259485131c07b54.bindPopup(popup_08259128a918a6ea4467cc3f6964f8e1)
+        ;
+
+        
+        
+        
+    
+    
+            circle_marker_8765505b947f1f0b5259485131c07b54.bindTooltip(
+                `<div>
+                     Station 4249: 129.5 passages/hour
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a032a7b74a8e243bcc78fc1e1cf2b779 = L.circleMarker(
+                [47.38061162309075, 8.528190553163558],
+                {
+  "stroke": true,
+  "color": "darkblue",
+  "weight": 2,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "blue",
+  "fillOpacity": 0.55,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 23.0,
+}
+            ).addTo(map_69492ffd7f00dcd0fc571c30fba66787);
+        
+    
+        var popup_36e32fc86687ef5bc61f7dfbcc34f297 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+        
+        
+        
+        
+            var html_b2767f65620b9f0f9d04866d1f0efabd = $(`<div id="html_b2767f65620b9f0f9d04866d1f0efabd" style="width: 100.0%; height: 100.0%;">Station ID: 2989<hr>Mean hourly passages: 149.76<hr>Valid hours: 26274<hr>Temporal coverage: 99.91%</div>`)[0];
+            
+                popup_36e32fc86687ef5bc61f7dfbcc34f297.setContent(html_b2767f65620b9f0f9d04866d1f0efabd);
+            
+        
+        
+        
+
+        circle_marker_a032a7b74a8e243bcc78fc1e1cf2b779.bindPopup(popup_36e32fc86687ef5bc61f7dfbcc34f297)
+        ;
+
+        
+        
+        
+    
+    
+            circle_marker_a032a7b74a8e243bcc78fc1e1cf2b779.bindTooltip(
+                `<div>
+                     Station 2989: 149.8 passages/hour
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            (function (map) {
+                // Without any points, e.g. when the data on the map is empty,
+                // there is nothing to fit. fitBounds would throw an error and
+                // stop the script that draws the rest of the map.
+                if (!L.latLngBounds([[47.36457279326245, 8.535846097448829], [47.38064522361518, 8.528442863690023], [47.38687404539732, 8.495060753778457], [47.400750960057216, 8.53396801401417], [47.381746410504206, 8.528995126439215], [47.38499919794867, 8.536955366902642], [47.383797428136575, 8.515554577860643], [47.39891185000497, 8.53345327871236], [47.358656134286626, 8.535618437416582], [47.383633078360745, 8.51581613802023], [47.38049246120339, 8.52842649666216], [47.38061162309075, 8.528190553163558]]).isValid()) {
+                    return;
+                }
+                function fit() {
+                    map.fitBounds(
+                        [[47.36457279326245, 8.535846097448829], [47.38064522361518, 8.528442863690023], [47.38687404539732, 8.495060753778457], [47.400750960057216, 8.53396801401417], [47.381746410504206, 8.528995126439215], [47.38499919794867, 8.536955366902642], [47.383797428136575, 8.515554577860643], [47.39891185000497, 8.53345327871236], [47.358656134286626, 8.535618437416582], [47.383633078360745, 8.51581613802023], [47.38049246120339, 8.52842649666216], [47.38061162309075, 8.528190553163558]],
+                        {}
+                    );
+                }
+                fit();
+                // A map that is hidden while it loads, like a notebook cell
+                // outside the viewport or an inactive tab, has no size yet,
+                // so fitBounds zooms all the way out. Fit again once the map
+                // gets a size.
+                var container = map.getContainer();
+                if (
+                    !(container.clientWidth && container.clientHeight)
+                    && typeof ResizeObserver !== "undefined"
+                ) {
+                    var observer = new ResizeObserver(function () {
+                        if (container.clientWidth && container.clientHeight) {
+                            observer.disconnect();
+                            map.invalidateSize();
+                            fit();
+                        }
+                    });
+                    observer.observe(container);
+                }
+            })(map_69492ffd7f00dcd0fc571c30fba66787);
+        
+</script>
+</html>
